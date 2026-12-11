@@ -50,7 +50,6 @@
         "type": "json",
         "url": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/awesome-gpt-image-2.json",
         "mirrors": {
-          "gitee": "https://gitee.com/yang02010/handraw-prompt-packs/raw/main/packs/awesome-gpt-image-2.json",
           "jsdelivr": "https://cdn.jsdelivr.net/gh/yang0/handraw-prompt-packs@main/packs/awesome-gpt-image-2.json",
           "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/awesome-gpt-image-2.json"
         },
