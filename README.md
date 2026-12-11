@@ -1,0 +1,27 @@
+# Handraw Official Prompt Packs Market（手绘风官方扩展提示词库市场）
+
+这是 [手绘风客户端（handraw-client）](https://github.com/yang0/handraw-client) 的**官方扩展提示词库市场仓库**。
+市场采用通用、可扩展的 **Format 1 标准接口**，欢迎社区开发者和创作者提交 PR，任何符合标准接口规范的开源提示词库、图文案例库与结构化模板包均可被收录，用户在桌面端按需选装、仅缓存在本机。
+
+## 市场订阅地址（国内镜像与 GitHub 保持一致）
+
+| 镜像 | 仓库主页 | 市场订阅索引 (`index.json`) |
+| --- | --- | --- |
+| **Gitee 国内镜像（默认优先）** | https://gitee.com/yang02010/handraw-prompt-packs | `https://gitee.com/yang02010/handraw-prompt-packs/raw/main/index.json` |
+| **GitHub 官方原仓** | https://github.com/yang0/handraw-prompt-packs | `https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/index.json` |
+
+## 当前收录提示词库
+
+| ID | 名称 | 内容规模 | 协议 | 上游仓库 |
+| --- | --- | --- | --- | --- |
+| `awesome-gpt-image-2` | GPT Image 2 提示词与案例库 | 546 案例 · 22 模板 | MIT | [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) |
+
+## 本地生成与校验
+
+```bash
+# 从上游同步 awesome-gpt-image-2 清单（精简输出 < 1 MB，适配 Gitee 匿名 raw 直链）
+node scripts/sync-awesome-gpt-image-2.mjs
+
+# 校验 index.json 与所有 packs/*.json
+node scripts/validate.mjs
+```

@@ -1,0 +1,62 @@
+{
+  "format": 1,
+  "kind": "prompt-pack-market",
+  "title": {
+    "zh": "手绘风官方提示词库市场",
+    "en": "Handraw Official Prompt Pack Market"
+  },
+  "description": {
+    "zh": "手绘风客户端（Handraw）官方扩展提示词库市场：收录高质量开源图文提示词与工业级模板包，用户按需秒装、图片按需本地缓存。",
+    "en": "Official extension prompt pack market for Handraw. Curated open-source prompt libraries and structured templates, installed locally on demand."
+  },
+  "mirrors": {
+    "gitee": "https://gitee.com/yang02010/handraw-prompt-packs/raw/main/index.json",
+    "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/index.json"
+  },
+  "metadata": {
+    "categories": {
+      "general": { "title": { "zh": "综合精选", "en": "General" } },
+      "poster": { "title": { "zh": "海报排版", "en": "Posters" } },
+      "portrait": { "title": { "zh": "人像写真", "en": "Portraits" } },
+      "illustration": { "title": { "zh": "插画绘本", "en": "Illustration" } },
+      "ui-design": { "title": { "zh": "UI 与产品", "en": "UI & Product" } },
+      "infographic": { "title": { "zh": "信息图与图表", "en": "Infographics" } },
+      "ecommerce": { "title": { "zh": "电商与产品", "en": "E-commerce" } },
+      "scenes": { "title": { "zh": "场景与分镜", "en": "Scenes" } }
+    },
+    "labels": {
+      "official-curated": { "title": { "zh": "官方精选", "en": "Official Curated" } },
+      "open-source": { "title": { "zh": "开源许可", "en": "Open Source" } },
+      "local-only": { "title": { "zh": "仅本机缓存", "en": "Local Only" } },
+      "has-templates": { "title": { "zh": "含结构化模板", "en": "Structured Templates" } }
+    }
+  },
+  "packs": [
+    {
+      "id": "awesome-gpt-image-2",
+      "version": "2026.12.11",
+      "name": "GPT Image 2 提示词与案例库",
+      "nameEn": "Awesome GPT Image 2",
+      "badge": "546 案例 · 22 模板",
+      "description": "开源高星 GPT Image 2 / 2.5 提示词案例与工业级模板库，涵盖海报、UI、分镜、插画、摄影、信息图等 13 大分类，支持变量占位符一键做同款。",
+      "author": "freestylefly",
+      "license": "MIT",
+      "homepage": "https://github.com/freestylefly/awesome-gpt-image-2",
+      "modelTags": ["GPT Image 2", "GPT Image 2.5", "通用多模态"],
+      "categories": ["general", "poster", "ui-design", "illustration", "infographic", "scenes"],
+      "labels": ["official-curated", "open-source", "local-only", "has-templates"],
+      "localOnly": true,
+      "source": {
+        "type": "json",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/awesome-gpt-image-2.json",
+        "mirrors": {
+          "gitee": "https://gitee.com/yang02010/handraw-prompt-packs/raw/main/packs/awesome-gpt-image-2.json",
+          "jsdelivr": "https://cdn.jsdelivr.net/gh/yang0/handraw-prompt-packs@main/packs/awesome-gpt-image-2.json",
+          "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/awesome-gpt-image-2.json"
+        },
+        "upstreamUrl": "https://github.com/freestylefly/awesome-gpt-image-2",
+        "mirrorUrl": "https://gitee.com/yang02010/handraw-prompt-packs"
+      }
+    }
+  ]
+}
