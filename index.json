@@ -28,7 +28,9 @@
       "official-curated": { "title": { "zh": "官方精选", "en": "Official Curated" } },
       "open-source": { "title": { "zh": "开源许可", "en": "Open Source" } },
       "local-only": { "title": { "zh": "仅本机缓存", "en": "Local Only" } },
-      "has-templates": { "title": { "zh": "含结构化模板", "en": "Structured Templates" } }
+      "has-templates": { "title": { "zh": "含结构化模板", "en": "Structured Templates" } },
+      "non-commercial": { "title": { "zh": "非商用署名", "en": "Non-Commercial Attribution" } },
+      "github-direct": { "title": { "zh": "直连上游仓库", "en": "Direct GitHub Repo" } }
     }
   },
   "packs": [
@@ -55,6 +57,26 @@
         },
         "upstreamUrl": "https://github.com/freestylefly/awesome-gpt-image-2",
         "mirrorUrl": "https://gitee.com/yang02010/handraw-prompt-packs"
+      }
+    },
+    {
+      "id": "shuixian-prompts",
+      "version": "2026.12.11",
+      "name": "水仙的 AI 提示词库",
+      "nameEn": "Shuixian AI Prompts",
+      "badge": "5,000+ 中文提示词",
+      "description": "直连上游仓库 BaYue-SYJ/shuixian-prompts（不转存数据，默认不安装）。收录近 5,000 条中文 AI 绘画提示词（已自动过滤成人向分类），覆盖动漫、海报、插画、电商、建筑等 11 大类，支持 {argument} 变量填空。采用非商用署名协议，仅限个人学习使用。",
+      "author": "水仙 (BaYue-SYJ)",
+      "license": "Attribution Required (Non-Commercial)",
+      "homepage": "https://github.com/BaYue-SYJ/shuixian-prompts",
+      "modelTags": ["中文提示词", "Midjourney", "Flux", "即梦", "可灵", "GPT Image"],
+      "categories": ["general", "poster", "portrait", "illustration", "ecommerce", "scenes"],
+      "labels": ["open-source", "local-only", "non-commercial", "github-direct"],
+      "localOnly": true,
+      "source": {
+        "type": "github-repo",
+        "url": "https://github.com/BaYue-SYJ/shuixian-prompts",
+        "upstreamUrl": "https://github.com/BaYue-SYJ/shuixian-prompts"
       }
     }
   ]

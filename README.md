@@ -15,6 +15,7 @@
 | ID | 名称 | 内容规模 | 协议 | 上游仓库 |
 | --- | --- | --- | --- | --- |
 | `awesome-gpt-image-2` | GPT Image 2 提示词与案例库 | 546 案例 · 22 模板 | MIT | [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) |
+| `shuixian-prompts` | 水仙的 AI 提示词库（直连上游，不转存数据） | ~5,000 中文提示词（过滤成人向） | 非商用署名 | [BaYue-SYJ/shuixian-prompts](https://github.com/BaYue-SYJ/shuixian-prompts) |
 
 ## 本地生成与校验
 
