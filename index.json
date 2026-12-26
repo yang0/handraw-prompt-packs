@@ -78,6 +78,26 @@
         "url": "https://github.com/BaYue-SYJ/shuixian-prompts",
         "upstreamUrl": "https://github.com/BaYue-SYJ/shuixian-prompts"
       }
+    },
+    {
+      "id": "prompt-gallery",
+      "version": "2026.12.26",
+      "name": "Prompt Gallery 提示词档案",
+      "nameEn": "Prompt Gallery",
+      "badge": "7,563 精选 · 含画风图鉴",
+      "description": "奇点造物所维护的高质量 AI 图像与提示词档案（精选原库 7,563 条，覆盖人像、海报、插画、动漫、电商、性感写真及 32 套画风图鉴）。直连上游仓库按需本机缓存，非商用学习参考。",
+      "author": "奇点造物所 (lukaizj)",
+      "license": "Attribution Required (Non-Commercial)",
+      "homepage": "https://github.com/lukaizj/prompt-gallery",
+      "modelTags": ["中文提示词", "GPT Image", "Nano Banana Pro", "SeeDream", "Grok", "通用多模态"],
+      "categories": ["general", "poster", "portrait", "illustration", "ecommerce", "scenes"],
+      "labels": ["open-source", "local-only", "non-commercial", "github-direct"],
+      "localOnly": true,
+      "source": {
+        "type": "github-repo",
+        "url": "https://github.com/lukaizj/prompt-gallery",
+        "upstreamUrl": "https://github.com/lukaizj/prompt-gallery"
+      }
     }
   ]
 }
