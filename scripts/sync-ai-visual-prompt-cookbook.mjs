@@ -30,33 +30,52 @@ function slugifyCategory(raw) {
   );
 }
 
+const META_TOKEN =
+  "(?:\\{STYLE_FIDELITY_ANCHORS\\}|\\{SOURCE_CONTENT_TO_AVOID\\}|\\{NEGATIVE_PROMPT\\})";
+
 function cleanPromptTemplate(tpl) {
-  let p = String(tpl || "").trim();
-  // Remove auto-fill meta clauses referencing unexpanded upstream anchor/avoid arrays.
+  let p = String(tpl || "").replace(/\r\n/g, "\n").trim();
+  // 1. Inline list continuation: "Avoid: {SOURCE_CONTENT_TO_AVOID}; no logos" -> "Avoid: no logos".
+  p = p.replace(new RegExp(`${META_TOKEN}\\s*[;,]\\s*`, "g"), "");
+  // 2. Bullet item under an Avoid heading.
   p = p.replace(
-    /^[ \t]*Avoid:\s*\r?\n[ \t]*-\s*\{NEGATIVE_PROMPT\}[ \t]*\r?\n?/gim,
+    new RegExp(`^[ \\t]*Avoid:\\s*\\n[ \\t]*-[ \\t]*${META_TOKEN}[ \\t]*\\n?`, "gim"),
     "",
   );
+  p = p.replace(new RegExp(`^[ \\t]*-[ \\t]*${META_TOKEN}[ \\t]*\\n?`, "gm"), "");
+  // 3. Lead-in sentence/header ending with ":" (same line or preceding line) before a meta token.
+  //    Loop so adjacent clauses (e.g. "Style anchors: {A} Exclude: {B}") are both removed cleanly.
+  const leadColonRe = new RegExp(
+    `(^|[.!?][ \\t]+|\\n)([^\\n.!?\\{\\}]*?:)[ \\t]*(?:\\n[ \\t]*)?${META_TOKEN}[ \\t]*\\.?(?=[ \\t]*(?:\\n|$|[A-Z]))`,
+    "g",
+  );
+  let prev;
+  do {
+    prev = p;
+    p = p.replace(leadColonRe, (_m, prefix) => prefix);
+  } while (p !== prev);
+  // 4. Same-line clause without colon like "Preserve these {STYLE_FIDELITY_ANCHORS}."
+  const leadNoColonRe = new RegExp(
+    `(^|[.!?][ \\t]+|\\n)([^\\n.!?\\{\\}]*?)[ \\t]+${META_TOKEN}[ \\t]*\\.`,
+    "g",
+  );
+  do {
+    prev = p;
+    p = p.replace(leadNoColonRe, (_m, prefix) => prefix);
+  } while (p !== prev);
+  // 5. Standalone meta token on its own line, then any remaining bare fallback.
+  p = p.replace(new RegExp(`^[ \\t]*${META_TOKEN}[ \\t]*\\.?[ \\t]*\\n?`, "gm"), "");
+  p = p.replace(new RegExp(`[ \\t]*${META_TOKEN}[ \\t]*`, "g"), " ");
+  // 6. Drop standalone meta-heading sentences left empty after removing their body.
   p = p.replace(
-    /[ \t]*(?:Style\s+(?:fidelity\s+)?anchors?|Fidelity\s+anchors?|Keep\s+(?:these\s+)?(?:style\s+)?anchors?\s+visible|Keep\s+visible):\s*\{STYLE_FIDELITY_ANCHORS\}\.?/gi,
+    /^[ \t]*(?:STYLE FIDELITY (?:IS THE FIRST PRIORITY|TAKES PRIORITY OVER NOVELTY)|(?:LITERAL )?SOURCE CONTENT MUST CHANGE)\.?[ \t]*$/gim,
     "",
   );
-  p = p.replace(
-    /[ \t]*(?:Exclude|Avoid|Source\s+content\s+to\s+avoid|Strictly\s+avoid|Negative(?:\s+prompt)?):\s*\{(?:SOURCE_CONTENT_TO_AVOID|NEGATIVE_PROMPT)\}\.?/gi,
-    "",
-  );
-  p = p.replace(
-    /[ \t]*(?:Preserve|Keep|Maintain|Follow)\s+(?:these\s+)?\{STYLE_FIDELITY_ANCHORS\}\.?/gi,
-    "",
-  );
-  p = p.replace(/\{STYLE_FIDELITY_ANCHORS\}/g, "");
-  p = p.replace(/\{SOURCE_CONTENT_TO_AVOID\}/g, "");
-  p = p.replace(/\{NEGATIVE_PROMPT\}/g, "");
   p = p
-    .replace(/\r\n/g, "\n")
     .replace(/[ \t]+\./g, ".")
     .replace(/\.{2,}/g, ".")
     .replace(/[ \t]{2,}/g, " ")
+    .replace(/^[ \t]+/gm, "")
     .replace(/[ \t]+\n/g, "\n")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
