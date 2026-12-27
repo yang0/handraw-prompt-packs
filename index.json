@@ -98,6 +98,31 @@
         "url": "https://github.com/lukaizj/prompt-gallery",
         "upstreamUrl": "https://github.com/lukaizj/prompt-gallery"
       }
+    },
+    {
+      "id": "motion-prompt-zh",
+      "version": "2026.12.27",
+      "name": "Motion Prompt 中文动效与视觉提示词库",
+      "nameEn": "Motion Prompt ZH",
+      "badge": "264 条中文提示词 · 11 专题",
+      "description": "基于 Shohei Ohtaki 开源 motion-prompt 汉化的 264 条中文动效与视觉提示词（动态图形、运镜转场、UI、网页动效、摄影布光、画风与图表），含 24 张画风预览图与实时示例链接。",
+      "author": "Shohei Ohtaki / paipiange2",
+      "license": "MIT",
+      "homepage": "https://github.com/paipiange2/motion-prompt-zh",
+      "modelTags": ["中文提示词", "动效与视频", "运镜转场", "UI 设计", "绘画画风", "图表图解"],
+      "categories": ["general", "ui-design", "infographic", "illustration", "scenes"],
+      "labels": ["official-curated", "open-source", "local-only", "has-templates"],
+      "localOnly": true,
+      "source": {
+        "type": "json",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/motion-prompt-zh.json",
+        "mirrors": {
+          "jsdelivr": "https://cdn.jsdelivr.net/gh/yang0/handraw-prompt-packs@main/packs/motion-prompt-zh.json",
+          "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/motion-prompt-zh.json"
+        },
+        "upstreamUrl": "https://github.com/paipiange2/motion-prompt-zh",
+        "mirrorUrl": "https://gitee.com/yang02010/handraw-prompt-packs"
+      }
     }
   ]
 }

@@ -16,12 +16,17 @@
 | --- | --- | --- | --- | --- |
 | `awesome-gpt-image-2` | GPT Image 2 提示词与案例库 | 546 案例 · 22 模板 | MIT | [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) |
 | `shuixian-prompts` | 水仙的 AI 提示词库（直连上游，不转存数据） | ~5,000 中文提示词（过滤成人向） | 非商用署名 | [BaYue-SYJ/shuixian-prompts](https://github.com/BaYue-SYJ/shuixian-prompts) |
+| `prompt-gallery` | Prompt Gallery 提示词档案（直连上游，不转存数据） | 27,035 条（精选原库 7,563 + OpenNana 19,472） | 非商用署名 | [lukaizj/prompt-gallery](https://github.com/lukaizj/prompt-gallery) |
+| `motion-prompt-zh` | Motion Prompt 中文动效与视觉提示词库 | 264 条中文提示词 · 11 专题（含 24 张画风预览图） | MIT | [paipiange2/motion-prompt-zh](https://github.com/paipiange2/motion-prompt-zh) |
 
 ## 本地生成与校验
 
 ```bash
 # 从上游同步 awesome-gpt-image-2 清单（精简输出 < 1 MB，适配 Gitee 匿名 raw 直链）
 node scripts/sync-awesome-gpt-image-2.mjs
+
+# 从上游同步 motion-prompt-zh 清单（精简中文输出 ~359 KB）
+node scripts/sync-motion-prompt-zh.mjs
 
 # 校验 index.json 与所有 packs/*.json
 node scripts/validate.mjs
