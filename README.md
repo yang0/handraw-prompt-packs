@@ -18,6 +18,9 @@
 | `shuixian-prompts` | 水仙的 AI 提示词库（直连上游，不转存数据） | ~5,000 中文提示词（过滤成人向） | 非商用署名 | [BaYue-SYJ/shuixian-prompts](https://github.com/BaYue-SYJ/shuixian-prompts) |
 | `prompt-gallery` | Prompt Gallery 提示词档案（直连上游，不转存数据） | 27,035 条（精选原库 7,563 + OpenNana 19,472） | 非商用署名 | [lukaizj/prompt-gallery](https://github.com/lukaizj/prompt-gallery) |
 | `motion-prompt-zh` | Motion Prompt 中文动效与视觉提示词库 | 264 条中文提示词 · 11 专题（含 24 张画风预览图） | MIT | [paipiange2/motion-prompt-zh](https://github.com/paipiange2/motion-prompt-zh) |
+| `ai-visual-prompt-cookbook` | AI Visual Prompt Cookbook 视觉风格模板库 | 359 套风格模板 · 6 大类（附中文摘要，预览图仅直连上游作视觉参考） | CC-BY-4.0（提示词，署名 @VigoCreativeAI）/ MIT（代码文档） | [VigoZhao/AI-Visual-Prompt-Cookbook](https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook) |
+
+> **许可说明**：本仓库根目录 [LICENSE](LICENSE)（MIT）**仅覆盖索引元数据结构与同步/校验脚本**；每个提示词包及上游仓库各自保留其声明协议（MIT / CC BY 4.0 / 非商用署名等）。使用 `shuixian-prompts`、`prompt-gallery` 时请遵循其上游非商用署名条款；`ai-visual-prompt-cookbook` 提示词内容遵循 CC BY 4.0（请署名 [@VigoCreativeAI](https://x.com/VigoCreativeAI)），预览图仅作视觉参考直连上游，不在本仓转存。
 
 ## 本地生成与校验
 
@@ -27,6 +30,9 @@ node scripts/sync-awesome-gpt-image-2.mjs
 
 # 从上游同步 motion-prompt-zh 清单（精简中文输出 ~359 KB）
 node scripts/sync-motion-prompt-zh.mjs
+
+# 从上游同步 ai-visual-prompt-cookbook 清单（359 套 CC-BY-4.0 风格模板，~753 KB）
+node scripts/sync-ai-visual-prompt-cookbook.mjs
 
 # 校验 index.json 与所有 packs/*.json
 node scripts/validate.mjs

@@ -123,6 +123,31 @@
         "upstreamUrl": "https://github.com/paipiange2/motion-prompt-zh",
         "mirrorUrl": "https://gitee.com/yang02010/handraw-prompt-packs"
       }
+    },
+    {
+      "id": "ai-visual-prompt-cookbook",
+      "version": "2026.12.27",
+      "name": "AI Visual Prompt Cookbook 视觉风格模板库",
+      "nameEn": "AI Visual Prompt Cookbook",
+      "badge": "359 风格模板 · 6 大类",
+      "description": "359 套结构化视觉风格模板（6 大类，均附中文摘要与变量占位符）。提示词遵循 CC BY 4.0（署名 @VigoCreativeAI），代码文档 MIT；预览图仅直连上游作视觉参考，不转存。",
+      "author": "VigoZhao (@VigoCreativeAI)",
+      "license": "CC-BY-4.0 (prompts) / MIT (code & docs)",
+      "homepage": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook",
+      "modelTags": ["GPT Image 2", "Nano Banana Pro", "Midjourney", "中文摘要", "结构化模板"],
+      "categories": ["general", "poster", "illustration", "ecommerce", "portrait"],
+      "labels": ["official-curated", "open-source", "local-only", "has-templates"],
+      "localOnly": true,
+      "source": {
+        "type": "json",
+        "url": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/ai-visual-prompt-cookbook.json",
+        "mirrors": {
+          "jsdelivr": "https://cdn.jsdelivr.net/gh/yang0/handraw-prompt-packs@main/packs/ai-visual-prompt-cookbook.json",
+          "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/ai-visual-prompt-cookbook.json"
+        },
+        "upstreamUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook",
+        "mirrorUrl": "https://gitee.com/yang02010/handraw-prompt-packs"
+      }
     }
   ]
 }
