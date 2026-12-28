@@ -10,6 +10,7 @@
     "en": "Official extension prompt pack market for Handraw. Curated open-source prompt libraries and structured templates, installed locally on demand."
   },
   "mirrors": {
+    "atomgit": "https://api.atomgit.com/api/v5/repos/yang0/handraw-prompt-packs/raw/index.json?ref=main",
     "gitee": "https://gitee.com/yang02010/handraw-prompt-packs/raw/main/index.json",
     "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/index.json"
   },
@@ -52,6 +53,7 @@
         "type": "json",
         "url": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/awesome-gpt-image-2.json",
         "mirrors": {
+          "atomgit": "https://api.atomgit.com/api/v5/repos/yang0/handraw-prompt-packs/raw/packs/awesome-gpt-image-2.json?ref=main",
           "jsdelivr": "https://cdn.jsdelivr.net/gh/yang0/handraw-prompt-packs@main/packs/awesome-gpt-image-2.json",
           "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/awesome-gpt-image-2.json"
         },
@@ -85,7 +87,7 @@
       "name": "Prompt Gallery 提示词档案",
       "nameEn": "Prompt Gallery",
       "badge": "27,035 条 · 含 OpenNana",
-      "description": "奇点造物所维护的全量 AI 图像与提示词档案（共 27,035 条：精选原库 7,563 条 + OpenNana 19,472 条，覆盖人像、海报、插画、动漫、电商、性感写真及 32 套画风图鉴）。直连上游仓库按需本机缓存。",
+      "description": "奇点造物所维护的全量 AI 图像与提示词档案（共 27,035 条：精选原库 7,563 条 + OpenNana 19,472 条，覆盖商业人像、海报、插画、动漫、电商、日常穿搭及 32 套画风图鉴）。直连上游仓库按需本机缓存。",
       "author": "奇点造物所 (lukaizj)",
       "license": "Attribution Required (Non-Commercial)",
       "homepage": "https://github.com/lukaizj/prompt-gallery",
@@ -117,6 +119,7 @@
         "type": "json",
         "url": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/motion-prompt-zh.json",
         "mirrors": {
+          "atomgit": "https://api.atomgit.com/api/v5/repos/yang0/handraw-prompt-packs/raw/packs/motion-prompt-zh.json?ref=main",
           "jsdelivr": "https://cdn.jsdelivr.net/gh/yang0/handraw-prompt-packs@main/packs/motion-prompt-zh.json",
           "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/motion-prompt-zh.json"
         },
@@ -142,6 +145,7 @@
         "type": "json",
         "url": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/ai-visual-prompt-cookbook.json",
         "mirrors": {
+          "atomgit": "https://api.atomgit.com/api/v5/repos/yang0/handraw-prompt-packs/raw/packs/ai-visual-prompt-cookbook.json?ref=main",
           "jsdelivr": "https://cdn.jsdelivr.net/gh/yang0/handraw-prompt-packs@main/packs/ai-visual-prompt-cookbook.json",
           "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/ai-visual-prompt-cookbook.json"
         },
