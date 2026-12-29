@@ -3,12 +3,14 @@
 这是 [手绘风客户端（handraw-client）](https://github.com/yang0/handraw-client) 的**官方扩展提示词库市场仓库**。
 市场采用通用、可扩展的 **Format 1 标准接口**，欢迎社区开发者和创作者提交 PR，任何符合标准接口规范的开源提示词库、图文案例库与结构化模板包均可被收录，用户在桌面端按需选装、仅缓存在本机。
 
-## 市场订阅地址（国内镜像与 GitHub 保持一致）
+## 市场订阅地址（AtomGit + GitHub，辅以 jsDelivr CDN）
 
 | 镜像 | 仓库主页 | 市场订阅索引 (`index.json`) |
 | --- | --- | --- |
-| **Gitee 国内镜像（默认优先）** | https://gitee.com/yang02010/handraw-prompt-packs | `https://gitee.com/yang02010/handraw-prompt-packs/raw/main/index.json` |
-| **GitHub 官方原仓** | https://github.com/yang0/handraw-prompt-packs | `https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/index.json` |
+| **AtomGit 国内镜像（默认优先）** | https://atomgit.com/yang0/handraw-prompt-packs | `https://api.atomgit.com/api/v5/repos/yang0/handraw-prompt-packs/raw/index.json?ref=main` |
+| **GitHub 官方原仓（自动回退）** | https://github.com/yang0/handraw-prompt-packs | `https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/index.json` |
+
+仓内 3 份 JSON 提示词包额外提供 `jsDelivr` CDN 镜像（`https://cdn.jsdelivr.net/gh/yang0/handraw-prompt-packs@main/packs/<id>.json`）。历史 Gitee 镜像不再作为默认优先源（`awesome-gpt-image-2.json` 在 Gitee 返回 `HTTP 451`）。
 
 ## 当前收录提示词库
 
@@ -25,7 +27,7 @@
 ## 本地生成与校验
 
 ```bash
-# 从上游同步 awesome-gpt-image-2 清单（精简输出 < 1 MB，适配 Gitee 匿名 raw 直链）
+# 从上游同步 awesome-gpt-image-2 清单（精简输出 < 1 MB）
 node scripts/sync-awesome-gpt-image-2.mjs
 
 # 从上游同步 motion-prompt-zh 清单（精简中文输出 ~359 KB）
@@ -34,6 +36,7 @@ node scripts/sync-motion-prompt-zh.mjs
 # 从上游同步 ai-visual-prompt-cookbook 清单（359 套 CC-BY-4.0 风格模板，~753 KB）
 node scripts/sync-ai-visual-prompt-cookbook.mjs
 
-# 校验 index.json 与所有 packs/*.json
+# 校验 index.json 与所有 packs/*.json（加 --check-remote 以 GET 方式逐镜像检查）
 node scripts/validate.mjs
+node scripts/validate.mjs --check-remote
 ```

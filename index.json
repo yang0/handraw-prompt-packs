@@ -58,7 +58,7 @@
           "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/awesome-gpt-image-2.json"
         },
         "upstreamUrl": "https://github.com/freestylefly/awesome-gpt-image-2",
-        "mirrorUrl": "https://gitee.com/yang02010/handraw-prompt-packs"
+        "mirrorUrl": "https://atomgit.com/yang0/handraw-prompt-packs"
       }
     },
     {
@@ -124,7 +124,7 @@
           "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/motion-prompt-zh.json"
         },
         "upstreamUrl": "https://github.com/paipiange2/motion-prompt-zh",
-        "mirrorUrl": "https://gitee.com/yang02010/handraw-prompt-packs"
+        "mirrorUrl": "https://atomgit.com/yang0/handraw-prompt-packs"
       }
     },
     {
@@ -136,6 +136,7 @@
       "description": "359 套结构化视觉风格模板（6 大类，均附中文摘要与变量占位符）。提示词遵循 CC BY 4.0（署名 @VigoCreativeAI），代码文档 MIT；预览图仅直连上游作视觉参考，不转存。",
       "author": "VigoZhao (@VigoCreativeAI)",
       "license": "CC-BY-4.0 (prompts) / MIT (code & docs)",
+      "attribution": "Prompt content from VigoZhao/AI-Visual-Prompt-Cookbook is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) with credit to @VigoCreativeAI (https://x.com/VigoCreativeAI). Code, scripts, and docs are MIT. Preview images are loaded directly from upstream as visual references only and are not mirrored in this repository.",
       "homepage": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook",
       "modelTags": ["GPT Image 2", "Nano Banana Pro", "Midjourney", "中文摘要", "结构化模板"],
       "categories": ["general", "poster", "illustration", "ecommerce", "portrait"],
@@ -150,7 +151,7 @@
           "github": "https://raw.githubusercontent.com/yang0/handraw-prompt-packs/main/packs/ai-visual-prompt-cookbook.json"
         },
         "upstreamUrl": "https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook",
-        "mirrorUrl": "https://gitee.com/yang02010/handraw-prompt-packs"
+        "mirrorUrl": "https://atomgit.com/yang0/handraw-prompt-packs"
       }
     }
   ]
