@@ -17,7 +17,7 @@
 | ID | 名称 | 内容规模 | 协议 | 上游仓库 |
 | --- | --- | --- | --- | --- |
 | `awesome-gpt-image-2` | GPT Image 2 提示词与案例库 | 546 案例 · 22 模板 | MIT | [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) |
-| `shuixian-prompts` | 水仙的 AI 提示词库（直连上游，不转存数据） | ~5,000 中文提示词（过滤成人向） | 非商用署名 | [BaYue-SYJ/shuixian-prompts](https://github.com/BaYue-SYJ/shuixian-prompts) |
+| `shuixian-prompts` | 水仙的 AI 提示词库（直连上游，不转存数据） | 5,785 条中文提示词 · 11 大类 / 79 个细分主题（已过滤成人向） | 非商用署名 | [BaYue-SYJ/shuixian-prompts](https://github.com/BaYue-SYJ/shuixian-prompts) |
 | `prompt-gallery` | Prompt Gallery 提示词档案（直连上游，不转存数据） | 27,035 条（精选原库 7,563 + OpenNana 19,472） | 非商用署名 | [lukaizj/prompt-gallery](https://github.com/lukaizj/prompt-gallery) |
 | `motion-prompt-zh` | Motion Prompt 中文动效与视觉提示词库 | 264 条中文提示词 · 11 专题（含 24 张画风预览图） | MIT | [paipiange2/motion-prompt-zh](https://github.com/paipiange2/motion-prompt-zh) |
 | `ai-visual-prompt-cookbook` | AI Visual Prompt Cookbook 视觉风格模板库 | 359 套风格模板 · 6 大类（附中文摘要，预览图仅直连上游作视觉参考） | CC-BY-4.0（提示词，署名 @VigoCreativeAI）/ MIT（代码文档） | [VigoZhao/AI-Visual-Prompt-Cookbook](https://github.com/VigoZhao/AI-Visual-Prompt-Cookbook) |

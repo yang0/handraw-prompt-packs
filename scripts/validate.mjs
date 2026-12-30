@@ -1,6 +1,8 @@
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const checkRemote = process.argv.includes("--check-remote");
 
 function fail(msg) {
@@ -12,7 +14,7 @@ function isHttpsUrl(u) {
   return typeof u === "string" && /^https:\/\/[^\s]+$/i.test(u.trim());
 }
 
-const indexPath = path.resolve("index.json");
+const indexPath = path.resolve(root, "index.json");
 const idx = JSON.parse(fs.readFileSync(indexPath, "utf8"));
 if (idx.format !== 1) fail("index.json format must be 1");
 if (!Array.isArray(idx.packs) || idx.packs.length === 0) fail("index.json packs must be non-empty");
@@ -35,7 +37,7 @@ for (const p of idx.packs || []) {
     }
   }
 
-  const localManifest = path.resolve("packs", `${p.id}.json`);
+  const localManifest = path.resolve(root, "packs", `${p.id}.json`);
   if (fs.existsSync(localManifest)) {
     const raw = fs.readFileSync(localManifest, "utf8");
     const size = Buffer.byteLength(raw, "utf8");
