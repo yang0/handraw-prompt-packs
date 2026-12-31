@@ -44,6 +44,20 @@ for (const p of idx.packs || []) {
     const m = JSON.parse(raw);
     if (m.format !== 1 || m.id !== p.id) fail(`manifest id/format mismatch in ${localManifest}`);
     if (!Array.isArray(m.items) || m.items.length === 0) fail(`empty items in ${localManifest}`);
+    if (m.sensitive !== undefined && typeof m.sensitive !== "boolean") {
+      fail(`invalid non-boolean top-level "sensitive" in ${localManifest}`);
+    }
+    if (typeof m.attribution !== "string" || !m.attribution.trim()) {
+      console.warn(`WARN: ${p.id} manifest is missing top-level "attribution" header`);
+    }
+    if (Array.isArray(m.items)) {
+      for (let i = 0; i < m.items.length; i++) {
+        const it = m.items[i];
+        if (it && typeof it === "object" && it.sensitive !== undefined && typeof it.sensitive !== "boolean") {
+          fail(`invalid non-boolean "sensitive" on item ${it.id ?? i} in ${localManifest}`);
+        }
+      }
+    }
     if (size > 1000 * 1024) {
       console.warn(`WARN: ${localManifest} is ${(size / 1024).toFixed(1)} KB (> 1000 KB may trigger Gitee raw login wall)`);
     } else {
