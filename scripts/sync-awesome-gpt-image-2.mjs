@@ -139,6 +139,7 @@ async function main() {
     license: "MIT",
     homepage: `https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`,
     upstreamUrl: `https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`,
+    attribution: `${UPSTREAM_REPO} by ${UPSTREAM_OWNER} (https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}) — MIT License.`,
     localOnly: true,
     modelTags: ["GPT Image 2", "GPT Image 2.5", "通用多模态"],
     imageMirrors: {

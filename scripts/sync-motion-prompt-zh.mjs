@@ -165,6 +165,7 @@ async function main() {
     license: "MIT",
     homepage: `https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`,
     upstreamUrl: `https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}`,
+    attribution: `${UPSTREAM_REPO} by Shohei Ohtaki / ${UPSTREAM_OWNER} (https://github.com/${UPSTREAM_OWNER}/${UPSTREAM_REPO}, based on https://github.com/showheyohtaki/motion-prompt) — MIT License.`,
     localOnly: true,
     modelTags: ["中文提示词", "动效与视频", "运镜转场", "UI 设计", "绘画画风", "图表图解"],
     imageMirrors: {
