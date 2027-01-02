@@ -24,12 +24,51 @@ if (idx.mirrors && typeof idx.mirrors === "object") {
   }
 }
 
+const definedCategories = new Set(Object.keys(idx.metadata?.categories || {}));
+const definedLabels = new Set(Object.keys(idx.metadata?.labels || {}));
 const seenIds = new Set();
 for (const p of idx.packs || []) {
   if (!p.id || !/^[a-z0-9][a-z0-9_-]{0,60}$/.test(p.id)) fail(`invalid pack id: ${p.id}`);
   if (seenIds.has(p.id)) fail(`duplicate pack id: ${p.id}`);
   seenIds.add(p.id);
   if (!p.name) fail(`missing name for ${p.id}`);
+  if (p.license === undefined) {
+    console.warn(`WARN: ${p.id} in index.json is missing "license" (recommended)`);
+  } else if (typeof p.license !== "string" || !p.license.trim()) {
+    fail(`invalid or empty "license" for ${p.id} in index.json`);
+  }
+  if (p.attribution === undefined) {
+    console.warn(`WARN: ${p.id} in index.json is missing "attribution" (recommended)`);
+  } else if (typeof p.attribution !== "string" || !p.attribution.trim()) {
+    fail(`invalid or empty "attribution" for ${p.id} in index.json`);
+  }
+  if (p.homepage !== undefined && !isHttpsUrl(p.homepage)) {
+    fail(`invalid https:// homepage for ${p.id} in index.json`);
+  }
+  if (!Array.isArray(p.categories) || p.categories.length === 0) {
+    fail(`"categories" must be a non-empty array for ${p.id} in index.json`);
+  } else {
+    for (const c of p.categories) {
+      if (typeof c !== "string" || !c.trim()) {
+        fail(`invalid category entry ${JSON.stringify(c)} for ${p.id} in index.json`);
+      } else if (definedCategories.size > 0 && !definedCategories.has(c)) {
+        fail(`category "${c}" for ${p.id} is not listed in metadata.categories`);
+      }
+    }
+  }
+  if (p.labels !== undefined) {
+    if (!Array.isArray(p.labels)) {
+      fail(`"labels" must be an array for ${p.id} in index.json`);
+    } else {
+      for (const lbl of p.labels) {
+        if (typeof lbl !== "string" || !lbl.trim()) {
+          fail(`invalid label entry ${JSON.stringify(lbl)} for ${p.id} in index.json`);
+        } else if (definedLabels.size > 0 && !definedLabels.has(lbl)) {
+          fail(`label "${lbl}" for ${p.id} is not listed in metadata.labels`);
+        }
+      }
+    }
+  }
   if (!p.source?.url || !isHttpsUrl(p.source.url)) fail(`missing or invalid https:// source.url for ${p.id}`);
   if (p.source?.mirrors && typeof p.source.mirrors === "object") {
     for (const [mk, mv] of Object.entries(p.source.mirrors)) {
@@ -47,14 +86,32 @@ for (const p of idx.packs || []) {
     if (m.sensitive !== undefined && typeof m.sensitive !== "boolean") {
       fail(`invalid non-boolean top-level "sensitive" in ${localManifest}`);
     }
-    if (typeof m.attribution !== "string" || !m.attribution.trim()) {
+    if (m.attribution === undefined) {
       console.warn(`WARN: ${p.id} manifest is missing top-level "attribution" header`);
+    } else if (typeof m.attribution !== "string" || !m.attribution.trim()) {
+      fail(`invalid or empty top-level "attribution" in ${localManifest}`);
+    }
+    if (m.imageMirrors !== undefined) {
+      if (!m.imageMirrors || typeof m.imageMirrors !== "object" || Array.isArray(m.imageMirrors)) {
+        fail(`"imageMirrors" must be an object in ${localManifest}`);
+      } else {
+        for (const [mk, mv] of Object.entries(m.imageMirrors)) {
+          if (!isHttpsUrl(mv)) fail(`invalid https:// imageMirrors.${mk} in ${localManifest}`);
+        }
+      }
     }
     if (Array.isArray(m.items)) {
       for (let i = 0; i < m.items.length; i++) {
         const it = m.items[i];
-        if (it && typeof it === "object" && it.sensitive !== undefined && typeof it.sensitive !== "boolean") {
+        if (!it || typeof it !== "object") {
+          fail(`items[${i}] must be an object in ${localManifest}`);
+          continue;
+        }
+        if (it.sensitive !== undefined && typeof it.sensitive !== "boolean") {
           fail(`invalid non-boolean "sensitive" on item ${it.id ?? i} in ${localManifest}`);
+        }
+        if (typeof it.prompt !== "string" || !it.prompt.trim()) {
+          fail(`missing or empty "prompt" on item ${it.id ?? i} in ${localManifest}`);
         }
       }
     }
@@ -62,6 +119,17 @@ for (const p of idx.packs || []) {
       console.warn(`WARN: ${localManifest} is ${(size / 1024).toFixed(1)} KB (> 1000 KB may trigger Gitee raw login wall)`);
     } else {
       console.log(`OK: ${p.id} (${m.items.length} items, ${(size / 1024).toFixed(1)} KB)`);
+    }
+  }
+}
+
+const packsDir = path.resolve(root, "packs");
+if (fs.existsSync(packsDir)) {
+  for (const entry of fs.readdirSync(packsDir)) {
+    if (!entry.endsWith(".json")) continue;
+    const baseId = entry.slice(0, -".json".length);
+    if (!seenIds.has(baseId)) {
+      fail(`orphan pack manifest packs/${entry} is not referenced in index.json`);
     }
   }
 }
